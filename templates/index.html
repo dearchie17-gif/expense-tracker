@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Expense Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .alert {
+            text-align: center;
+            font-weight: bold;
+            color: green;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Add Daily Expense</h2>
+
+    {% if alert %}
+        <div class="alert">{{ alert }}</div>
+    {% endif %}
+
+    {% if warning %}
+        <audio autoplay>
+            <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg">
+        </audio>
+    {% endif %}
+
+    <form method="POST">
+        <label>Date</label>
+        <input type="date" name="date" required>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="">-- Select --</option>
+            <option value="food">Food</option>
+            <option value="travel">Travel</option>
+            <option value="hobbies">Hobbies</option>
+            <option value="others">Others</option>
+        </select>
+
+        <label>Amount</label>
+        <input type="number" name="amount" min="1" required>
+
+        <button type="submit">Add Expense</button>
+    </form>
+</div>
+
+</body>
+</html>
